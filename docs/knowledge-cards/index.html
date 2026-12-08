@@ -1560,6 +1560,54 @@
   .ssa-height-main .verified-figure { max-width:300px; }
 }
 </style>
+<style id="kc-s5c9-check-layout">
+.s5c9-check-layout { --fit:1; font-size:20px; line-height:1.45; }
+.card.big.checking.s5c9-check-layout { font-size:20px; overflow-y:auto; overflow-x:visible; }
+.s5c9-check-layout .ck-body,.s5c9-check-layout .ck-opts,.s5c9-check-layout .ck-opt { min-width:0; }
+.s5c9-check-layout .ck-prompt { font-size:1em; line-height:1.5; text-align:left; }
+.card.checking.s5c9-check-layout .ck-prompt,.qz-question.s5c9-check-layout .ck-prompt { font-size:1em; }
+.s5c9-check-layout .ck-body,.s5c9-check-layout .fbtext,.s5c9-check-layout .qz-explanation { text-align:left; }
+.s5c9-check-layout .ck-opts { gap:14px; margin-top:18px; }
+.s5c9-check-layout .ck-opts:has(.s5c9-working-choice) { grid-template-columns:minmax(0,1fr)!important; }
+.s5c9-check-layout .ck-opt { font-size:1em; line-height:1.45; min-height:48px; }
+.s5c9-check-layout .ck-opt > span:not(.choice-label) { width:auto; min-width:0; max-width:100%; white-space:normal; }
+.s5c9-check-layout .s5c9-working-choice { display:flex; align-items:stretch; justify-content:flex-start; text-align:left; padding:14px 16px; }
+.s5c9-check-layout .s5c9-working { display:grid!important; gap:12px; width:100%!important; min-width:0!important; }
+.s5c9-check-layout .s5c9-working-step { display:grid; gap:4px; min-width:0; }
+.s5c9-check-layout .s5c9-working-step > span { display:block; min-width:0; }
+.s5c9-check-layout .s5c9-measurement { display:block; }
+.s5c9-check-layout .s5c9-working-step + .s5c9-working-step { border:0; padding:0; }
+.s5c9-check-layout .s5c9-candidate { font-size:.94em; }
+.s5c9-check-layout .ck-body > .figure,.s5c9-check-layout.qz-question > .figure,.s5c9-check-layout.qz-answer > .figure { width:min(100%,320px); max-width:320px!important; margin:18px auto; }
+.s5c9-check-layout .figure .vlab { font-size:15px!important; line-height:1.15; }
+.s5c9-check-layout .ck-opts.pics .figure { width:100%; max-width:280px!important; margin:0 auto; }
+.s5c9-check-layout .ck-fb { font-size:1em; align-items:start; }
+.s5c9-check-layout .ck-fb .fbtext { line-height:1.5; }
+.s5c9-check-layout .ck-fb .goon { align-self:end; }
+.s5c9-check-layout .ck-row { font-size:1em; gap:12px; padding:14px 0; }
+.s5c9-check-layout .ck-sort { font-size:1em; }
+.s5c9-check-layout .ck-sort .ck-row { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; }
+.s5c9-check-layout .ck-sort .ck-row,.s5c9-check-layout .ck-sort .lab { font-size:1em; min-width:0; }
+.card.checking.s5c9-check-layout .ck-sort .lab { font-size:1em; }
+.s5c9-check-layout .ck-sort .ck-chips { display:flex; flex-wrap:wrap; gap:8px; min-width:0; width:100%; max-width:100%; box-sizing:border-box; border-radius:12px; }
+.s5c9-check-layout .ck-sort .ck-chip { flex:1 1 110px; }
+.s5c9-check-layout .ck-chip { font-size:16px; min-height:44px; white-space:normal; }
+.s5c9-check-layout.qz-answer .qz-review-row { font-size:1em; line-height:1.5; }
+.s5c9-check-layout.qz-answer .qz-review-row > b { display:block; margin-bottom:10px; }
+.s5c9-check-layout.qz-answer .qz-explanation { font-size:.95em; line-height:1.5; }
+@media(max-width:700px) {
+ .s5c9-check-layout { font-size:18px; }
+ .card.big.checking.s5c9-check-layout { font-size:18px; }
+ .s5c9-check-layout .ck-opts { grid-template-columns:minmax(0,1fr)!important; }
+ .s5c9-check-layout .s5c9-working-choice { padding:12px; }
+ .s5c9-check-layout .ck-body > .figure,.s5c9-check-layout.qz-question > .figure,.s5c9-check-layout.qz-answer > .figure { width:min(100%,270px); max-width:270px!important; }
+ .s5c9-check-layout .figure .vlab { font-size:14px!important; }
+ .s5c9-check-layout .ck-row { grid-template-columns:minmax(0,1fr); }
+ .s5c9-check-layout .ck-chips { flex-wrap:wrap; }
+ .s5c9-check-layout .ck-fb { grid-template-columns:auto minmax(0,1fr); }
+ .s5c9-check-layout .ck-fb .goon { grid-column:2; justify-self:end; }
+}
+</style>
 </head>
 <body>
 <header>
@@ -1663,6 +1711,7 @@ function fitAnnotatedChoices(node) {
   const fit = () => {
     if (node !== document && !node.isConnected) return;
     node.querySelectorAll(".qz-question .ck-opts.annotated").forEach(grid => {
+      if (grid.closest(".s5c9-check-layout")) return;
       const choices = [...grid.querySelectorAll(":scope > .ck-opt")];
       let scale = 1;
       choices.forEach(e => {
@@ -1713,6 +1762,7 @@ function typeset(node) {
   glueMath(node);
   raggedMath(node);
   fitAnnotatedChoices(node);
+  s5c9FitMath(node); requestAnimationFrame(() => s5c9FitMath(node));
 }
 // An opening bracket before an equation, and a closing bracket or punctuation after it, stay on its line:
 // "(k > 0)" once broke as "(" at the end of one line and "k > 0)" on the next.
@@ -2178,6 +2228,10 @@ function fitProbabilityFormulas(root) {
   });
 }
 function fitCardSize(card) {
+  if (card.classList.contains("s5c9-check-layout")) {
+    card.style.setProperty("--fit","1"); card.style.removeProperty("--air");
+    card.classList.toggle("scrolly",card.scrollHeight>card.clientHeight+1); return;
+  }
   const cb = card.querySelector(".cbody");  // a card in check mode has none
   if (card.classList.contains("trig-late") && cb) {
     cb.classList.remove("split"); cb.style.gridTemplateRows="";
@@ -8766,6 +8820,7 @@ function closeCheck(c) {
 }
 function cardCheckEl(c, ch) {
   const a = el("article", "card big checking" + (c.summaryLabel || c.summaryAtEnd ? " summary-check" : ""));
+  if (ch.key === "s5c9") a.classList.add("s5c9-check-layout");
   if (c.challengeTitle) a.classList.add("knowledge-challenge");
   if (state.cardCheck.items.some(item => item.venn)) a.classList.add("venn-checking");
   if (c.id === "S5C5-072") a.classList.add("kc-combination-check");
@@ -8881,6 +8936,49 @@ function sortEl(item, done, onChange) {
   });
   return box;
 }
+// kc-s5c9-check-layout-start
+// S5 Ch9 check layouts: retain every authored step and use the same working in quizzes.
+function s5c9AppendWorking(host, option) {
+  if (!option.working?.length) return false;
+  const working = el("span", "s5c9-working");
+  for (const original of option.working) {
+    const row = el("span", "s5c9-working-step");
+    const candidate = original.match(/^(For \$[^$]+\$:)[ ]*(.+)$/);
+    if (candidate) {
+      row.append(rich("span", "s5c9-candidate", candidate[1]), rich("span", "", candidate[2]));
+    } else {
+      const math = original.match(/^\$([^$]+)\$$/);
+      // A list of final measurements is a list, not one unbreakable equation.
+      const values = math ? math[1].split(/,\\\s+/) : [];
+      if (values.length > 1) {
+        for (const value of values) row.append(rich("span", "s5c9-measurement", "$"+value+"$"));
+      } else row.append(rich("span", "", original));
+    }
+    working.append(row);
+  }
+  host.classList.add("s5c9-working-choice");
+  host.append(working);
+  return true;
+}
+
+function s5c9FitMath(node) {
+  for (const root of node.matches?.(".s5c9-check-layout") ? [node] : node.querySelectorAll(".s5c9-check-layout")) {
+    for (const formula of root.querySelectorAll(".katex")) {
+      formula.style.removeProperty("font-size");
+      const line = formula.closest(".s5c9-working-step > span,.ck-opt > span,.ck-row .lab,.ck-prompt,.fbtext,.qz-explanation");
+      if (!line) continue;
+      const available = line.clientWidth || line.parentElement.clientWidth;
+      const math = formula.querySelector(".katex-html");
+      if (!math || !available) continue;
+      const width = math.getBoundingClientRect().width;
+      if (width > available) {
+        const base = parseFloat(getComputedStyle(formula).fontSize);
+        formula.style.fontSize = Math.max(16, base * available / width * .98) + "px";
+      }
+    }
+  }
+}
+// kc-s5c9-check-layout-end
 function addFlowChoiceLabel(button, item, index) {
   if (!item.flowCheck) return;
   button.classList.add("flow-choice");
@@ -9027,7 +9125,7 @@ function fillCheck(a, c, ch) {
           if (o.label) b.setAttribute("aria-label", o.label);
         } else {
           if (o.table) b.appendChild(ckTableEl(o.table, done));
-          b.appendChild(rich("span", "", o.label));
+          if (!(ch.key === "s5c9" && s5c9AppendWorking(b, o))) b.appendChild(rich("span", "", o.label));
         }
         if (done) { b.disabled = true; b.classList.add(o.ok ? "ok" : o._picked ? "no" : "dim"); }
         b.onclick = () => answer(!!o.ok, () => { o._picked = true; });
@@ -9394,6 +9492,7 @@ function quizQuestionEl() {
   };
   showRemaining(entry.response ? entry.seconds - entry.response.elapsed : quizRun.deadline ? (quizRun.deadline - Date.now()) / 1000 : entry.seconds);
   const scroll = el("div", "qz-scroll qz-question"); sec.append(scroll);
+  if (ch.key === "s5c9") scroll.classList.add("s5c9-check-layout");
   scroll.append(rich("p", "ck-prompt", item.prompt));
   const steps = item.evidence || [];
   const phase = item.markingStep || 0;
@@ -9425,7 +9524,7 @@ function quizQuestionEl() {
       if (item.type === "pics") { b.append(o.figure ? visualEl(o.figure) : plotEl(o.plot)); if (o.label) b.setAttribute("aria-label", o.label); }
       else {
         if (o.table) b.append(ckTableEl(o.table, false));
-        if (o.label) b.append(rich("span", "", o.label));
+        if (!(ch.key === "s5c9" && s5c9AppendWorking(b, o)) && o.label) b.append(rich("span", "", o.label));
       }
       b.onclick = () => { item._choice = i; opts.querySelectorAll("button").forEach((x, j) => x.setAttribute("aria-pressed", i === j ? "true" : "false")); change(); };
       opts.append(b);
@@ -9477,6 +9576,7 @@ function quizReportGroups(run) {
 }
 function quizAnswerReview(entry, n) {
   const item = entry.item, detail = el("article", "qz-answer");
+  if (entry.chKey === "s5c9") detail.classList.add("s5c9-check-layout");
   const r = entry.response, status = r.correct ? "Correct" : r.status === "timeout" ? "Timed out" : r.status === "skipped" ? "Skipped" : "Incorrect";
   const header = el("h3", "qz-answer-head");
   header.append(el("strong", "", `Question ${n + 1}`), el("span", `qz-badge ${r.correct ? "correct" : r.status}`, status));
@@ -9522,7 +9622,7 @@ function quizAnswerReview(entry, n) {
     line.append(el("b", "", `${o.ok ? "Correct option" : "Other option"}${selected ? " · Your choice" : ""}`));
     if (o.plot) line.append(plotEl(o.plot)); else if (o.figure) line.append(visualEl(o.figure)); else {
       if (o.table) line.append(ckTableEl(o.table, true));
-      if (o.label) line.append(rich("span", "", o.label));
+      if (!(entry.chKey === "s5c9" && s5c9AppendWorking(line, o)) && o.label) line.append(rich("span", "", o.label));
     }
     if (item.annotated && o.note) line.append(rich("p", "qz-explanation", o.note));
     detail.append(line);
